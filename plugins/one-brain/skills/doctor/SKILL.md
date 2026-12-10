@@ -1,4 +1,5 @@
 ---
+name: doctor
 description: Revisar por qué One Brain no está funcionando en esta máquina y decir el próximo paso concreto. Se activa cuando el usuario dice "no anda el cerebro", "no me guarda nada", "no aparece nada de One Brain", "revisá la instalación", "$one-brain:doctor", o cuando falla algo del plugin y no está claro por qué.
 ---
 

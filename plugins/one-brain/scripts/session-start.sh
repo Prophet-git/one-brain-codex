@@ -19,6 +19,10 @@ DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 # cualquier llamada, y en silencio: si no hay nada que emparejar, el bin sale sin tocar nada.
 [ -x "$DIR/../core/bin/onebrain-codex-config" ] && sh "$DIR/../core/bin/onebrain-codex-config" --reconciliar >/dev/null 2>&1
 
+# Las reglas de One Brain en el AGENTS.md global de Codex (como el CLAUDE.md en Claude Code). Va
+# antes de todo lo demás y en silencio: si falla, el arranque sigue igual.
+sh "$DIR/agents-md.sh" >/dev/null 2>&1 || true
+
 # Las librerías compartidas viven en core/ (fuente única, copiada acá por scripts/sync-core.sh).
 [ -r "$DIR/../core/scripts/capture-lib.sh" ] || exit 0
 . "$DIR/../core/scripts/capture-lib.sh"

@@ -44,6 +44,10 @@ handoff, and any mentions left for you. While you work you can query the brain w
 `brain_search` and `brain_context`, or record something yourself with `brain_save`. On close it
 tells you if work went unrecorded and offers to distill it.
 
+The first time it starts, it also adds One Brain's rules to `~/.codex/AGENTS.md`, between
+`<!-- one-brain:reglas -->` markers, and keeps that block up to date. The rest of the file is
+left alone. If you delete the block, it doesn't come back.
+
 ## Keeping it up to date
 
 ```sh

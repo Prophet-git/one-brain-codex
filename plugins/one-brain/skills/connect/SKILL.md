@@ -1,4 +1,5 @@
 ---
+name: connect
 description: Conectar esta computadora a One Brain con tu token de acceso. Se activa cuando el usuario lo pide ("conectame a One Brain", "acá está mi token", "$one-brain:connect").
 ---
 

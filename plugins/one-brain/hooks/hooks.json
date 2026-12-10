@@ -23,6 +23,18 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*__brain_tarea",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$PLUGIN_ROOT/core/en-vivo/tarea-auto.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }

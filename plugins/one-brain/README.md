@@ -63,6 +63,10 @@ próximo paso concreto.
 | **Al cerrar** | Te avisa si quedó trabajo sin registrar y te ofrece destilarlo con la skill `one-brain:session-capture`. |
 | **Al soltar un proyecto** | `one-brain:proyecto-dejar` deja repo, cómo se levanta y las credenciales para que otro lo retome. |
 
+La primera vez que arranca, también deja las reglas de One Brain en `~/.codex/AGENTS.md`, entre
+los marcadores `<!-- one-brain:reglas -->`, y después mantiene ese bloque al día. El resto del
+archivo no lo toca. Si borrás el bloque, no vuelve.
+
 ## Actualizarlo
 
 ```sh

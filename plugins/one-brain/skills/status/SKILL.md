@@ -1,4 +1,5 @@
 ---
+name: status
 description: Ver el estado de la conexión de esta máquina a One Brain — si hay token, a qué URL apunta y si el conector responde. Se activa cuando el usuario lo pide ("¿estoy conectado a One Brain?", "chequeá la conexión", "estado de One Brain", "por qué no anda el cerebro", "$one-brain:status").
 ---
 
