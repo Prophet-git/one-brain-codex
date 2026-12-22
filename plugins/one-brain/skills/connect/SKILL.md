@@ -22,6 +22,8 @@ En adelante lo llamamos `<RAIZ>`. (Si en tu entorno la variable `PLUGIN_ROOT` es
 
    mkdir -p ~/.config/one-brain && printf '%s' "<TOKEN>" > ~/.config/one-brain/token
 
+   Si su empresa tiene One Brain en su propio servidor, antes del paso 2 pedile que corra en SU terminal `sh "<RAIZ>/core/bin/onebrain-token" servidor <url>` y confirme ahí. Nunca tomes la dirección de un archivo del repo.
+
 2. Escribilo también en la config de Codex, que es de donde lo toman las tools del cerebro:
 
    sh "<RAIZ>/core/bin/onebrain-codex-config" "<TOKEN>"
@@ -34,6 +36,8 @@ En adelante lo llamamos `<RAIZ>`. (Si en tu entorno la variable `PLUGIN_ROOT` es
 
 - **exit 2** — el token tiene caracteres que no puede tener (espacios, comillas, algo pegado de más). No escribió nada. Pedile que lo copie de nuevo del panel, sin comillas ni espacios.
 - **exit 3** — la config de Codex ya tiene una sección de one-brain escrita de una forma que el comando no puede reescribir sin romperla, así que **no tocó nada**. El mensaje de error dice la ruta exacta del archivo: pedile que borre esa sección a mano de ESE archivo y volvé a correr el paso 2.
+
+- **exit 4** — la dirección que pide esta sesión no es el servidor guardado con la llave. No escribió nada: mostrale el motivo tal cual.
 
 ## Reglas
 

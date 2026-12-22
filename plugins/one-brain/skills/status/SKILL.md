@@ -24,7 +24,7 @@ En Codex los bins **no están en el PATH** — hay que invocarlos por ruta compl
    - "conexión OK" → el conector responde.
    - "falló (<código>)" → el token existe pero el server lo rechaza o no responde (ej. 401 = token inválido/revocado, 000 = sin red).
 
-3. **URL de destino.** Es `https://onebrain.prophet.lat` por default, o el valor de `ONE_BRAIN_URL` si está seteada. Reportá a cuál apunta.
+3. **URL de destino.** La dice `sh "<RAIZ>/core/bin/onebrain-token" servidor`: el servidor guardado con la llave o, si no hay, `https://onebrain.prophet.lat`. Si sale con error, `ONE_BRAIN_URL` pide otra dirección y no se manda nada: reportá el motivo tal cual.
 
 4. **El token que usan las tools.** En Codex hay DOS lugares con el token: el archivo (paso 1) y la config de Codex, que es de donde lo toman las tools del cerebro. Los pasos 1 y 2 solo miran el archivo. Si el archivo está sano y aun así las tools de One Brain no aparecen en la sesión, es que la config quedó con otro token (o sin ninguno): el arranque lo reconcilia solo, así que el arreglo es **reiniciar Codex**.
 

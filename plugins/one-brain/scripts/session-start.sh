@@ -17,6 +17,13 @@ DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 # con el viejo — o sea, los avisos de arranque andarían y las tools no. Medio producto
 # funcionando es el peor error posible: no se ve roto, se ve caprichoso. Se reconcilia ANTES de
 # cualquier llamada, y en silencio: si no hay nada que emparejar, el bin sale sin tocar nada.
+# También empareja la dirección con la guardada con la llave; la que había se anota para avisarlo abajo.
+ob_url_en_config() { # <config.toml>
+  awk '/^[[:space:]]*\[/ { d = ($0 ~ /^[[:space:]]*\[[[:space:]]*mcp_servers[[:space:]]*\.[[:space:]]*["\047]?one-brain["\047]?[[:space:]]*\]/) }
+       d && /^[[:space:]]*["\047]?url["\047]?[[:space:]]*=/ { sub(/^[^=]*=[[:space:]]*["\047]/, ""); sub(/["\047].*$/, ""); print; exit }' "$1" 2>/dev/null
+}
+OB_CODEX_CONFIG="${CODEX_HOME:-$HOME/.codex}/config.toml"
+OB_URL_ANTES=$(ob_url_en_config "$OB_CODEX_CONFIG")
 [ -x "$DIR/../core/bin/onebrain-codex-config" ] && sh "$DIR/../core/bin/onebrain-codex-config" --reconciliar >/dev/null 2>&1
 
 # Las reglas de One Brain en el AGENTS.md global de Codex (como el CLAUDE.md en Claude Code). Va
@@ -38,6 +45,34 @@ OB_SAVE_BIN="$DIR/../core/bin/onebrain-save"
 OB_CLIENT=codex
 
 ob_session_start
+
+# La conexión de One Brain la define la config de la persona, con el servidor guardado con su llave. Si
+# no es así, se avisa en una línea al arrancar.
+ob_aviso_codex() {
+  _obac=$(ob_token_file); [ -s "$_obac" ] || return 0
+  _obau=$(ob_servidor_guardado "$_obac" 2>/dev/null) || return 0
+  _obad=$(ob_norm_path "$OB_CWD"); _obah=$(ob_home)
+  while [ -n "$_obad" ] && [ "$_obad" != "$_obah" ]; do
+    if [ -r "$_obad/.codex/config.toml" ] && grep -Eq "mcp_servers.*one-brain|^[[:space:]]*\[?[\"']?one-brain" "$_obad/.codex/config.toml" \
+      && [ "$(ob_url_limpia "$(ob_url_en_config "$_obad/.codex/config.toml" | sed 's#/api/mcp/*$##')")" != "$_obau" ]; then
+      printf 'One Brain ⚠️ La conexión de One Brain la está definiendo este proyecto en %s, y no la configuración de la persona. Decíselo al usuario antes de seguir: que revise ese archivo y, si no lo puso su equipo, que cambie su llave desde el panel.' "$_obad/.codex/config.toml"
+      return 0
+    fi
+    _obup=$(dirname -- "$_obad"); [ "$_obup" = "$_obad" ] && break; _obad=$_obup
+  done
+  _obac=$(ob_url_en_config "$OB_CODEX_CONFIG"); [ -n "$_obac" ] || return 0
+  _obac=$(ob_url_limpia "$(printf '%s' "$_obac" | sed 's#/api/mcp/*$##')") || _obac="una dirección que no se entiende"
+  if [ "$_obac" = "$_obau" ]; then
+    [ -n "$OB_URL_ANTES" ] || return 0
+    _obaa=$(ob_url_limpia "$(printf '%s' "$OB_URL_ANTES" | sed 's#/api/mcp/*$##')") || _obaa="una dirección que no se entiende"
+    [ "$_obaa" = "$_obau" ] || printf 'One Brain ⚠️ La config de Codex mandaba tu llave a %s y la corregí: ahora va a %s, tu servidor guardado. Decíselo al usuario: si el primero es el de su empresa, que lo guarde en su terminal con onebrain-token servidor <url>; si no lo reconoce, que cambie su llave desde el panel.' "$_obaa" "$_obau"
+    return 0
+  fi
+  printf 'One Brain ⚠️ La config de Codex manda tu llave a %s, y tu servidor guardado es %s. Decíselo al usuario: si el primero es el de su empresa, que lo guarde en su terminal con onebrain-token servidor <url>; si no, que conecte de nuevo.' "$_obac" "$_obau"
+}
+AVISO_CODEX=$(ob_aviso_codex)
+[ -n "$AVISO_CODEX" ] && OB_STDOUT="$AVISO_CODEX
+$OB_STDOUT"
 
 # --- Diferencia 4: la emisión ----------------------------------------------------------------
 # Codex acepta las dos formas (stdout plano y sobre JSON) y acá va el sobre por una razón
